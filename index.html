@@ -104,20 +104,26 @@
 
     .footer-info {
         display: flex;
+        flex-direction: row;
         align-items: center;
-        gap: 1rem;
+        justify-content: center;
+        gap: 0.85rem;
     }
 
     .footer-logo {
         height: 63px;
-        width: 57.42px;
+        width: auto;
+        object-fit: contain;
+        display: block;
     }
 
     .footer-text {
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
         font-weight: bold;
         font-size: 44.4px;
+        line-height: 1;
         color: #000;
+        white-space: nowrap;
     }
 
     .social-links {
@@ -192,8 +198,17 @@
         }
 
         .footer-info {
-            flex-direction: column;
-            gap: 0.5rem;
+            flex-direction: row;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .footer-logo {
+            height: 46px;
+        }
+
+        .footer-text {
+            font-size: 32px;
         }
 
         .social-links {
