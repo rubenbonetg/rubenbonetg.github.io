@@ -1,7 +1,8 @@
 <html lang="es" class="scroll-smooth"><head>
+    <link rel="icon" href="index_archivos/r.ico" type="image/x-icon">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rubén Bonet G. — Portfolio</title>
+    <title>Rubén Bonet G.</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Space Grotesk (display) & Inter (UI) -->
@@ -10,10 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-light: #ffffff;
-            --accent-orange: #e62800;
-            --text-dark: #000000;
-            --text-muted: #666666;
+            --bg-light: #F3F3F0;
+            --text-dark: #191414;
+            --text-muted: #5a5a55;
+            --accent-primary: #FF4632;
+            --hero-text: #191414;
         }
 
         body {
@@ -26,6 +28,97 @@
 
         .font-display {
             font-family: 'Space Grotesk', "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        /* =========================================================
+           TEMAS DINÁMICOS DEL HERO (MIX / LIME / TANGERINE / SPECTRUM)
+           ========================================================= */
+        .hero-band {
+            position: relative;
+            overflow: hidden;
+            color: var(--hero-text);
+            transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.35s ease;
+        }
+
+        /* Franjas verticales para el tema MIX */
+        .hero-stripes {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body[data-theme="mix"] .hero-stripes {
+            opacity: 1;
+        }
+
+        body[data-theme="mix"] {
+            --hero-text: #191414;
+            --accent-primary: #4100F5;
+        }
+
+        body[data-theme="lime"] {
+            --hero-text: #191414;
+            --accent-primary: #0381ED;
+        }
+        body[data-theme="lime"] .hero-band {
+            background-color: #CEF932;
+        }
+
+        body[data-theme="tangerine"] {
+            --hero-text: #191414;
+            --accent-primary: #e62800;
+        }
+        body[data-theme="tangerine"] .hero-band {
+            background-color: #e62800;
+        }
+        body[data-theme="tangerine"] .hero-band {
+            background-color: #FF4632;
+        }
+
+        body[data-theme="spectrum"] {
+            --hero-text: #FFFFFF;
+            --accent-primary: #4100F5;
+        }
+        body[data-theme="spectrum"] .hero-band {
+            background: linear-gradient(125deg, #9BF0E1 0%, #FBD12C 26%, #FF4632 52%, #191414 76%, #4100F5 100%);
+        }
+
+        /* Selector de temas (píldoras minimalistas) */
+        .theme-btn {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.35rem 0.7rem;
+            border-radius: 9999px;
+            border: 1.5px solid currentColor;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .theme-btn.active {
+            background-color: #191414;
+            color: #FFFFFF;
+            border-color: #191414;
+        }
+
+        body[data-theme="spectrum"] .theme-btn.active {
+            background-color: #FFFFFF;
+            color: #191414;
+            border-color: #FFFFFF;
         }
 
         /* Animación de entrada escalonada al cargar */
@@ -42,7 +135,7 @@
             transform: translateY(0);
         }
 
-   
+        /* Efecto sutil de subrayado en enlaces */
         .editorial-link {
             position: relative;
             display: inline-block;
@@ -56,7 +149,7 @@
             height: 1.5px;
             bottom: -2px;
             left: 0;
-            background-color: #000000;
+            background-color: currentColor;
             transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -64,47 +157,98 @@
             width: 100%;
         }
 
-    
+        /* Filas del índice editorial con color swatch individual */
         .index-row {
-            transition: border-color 0.3s ease, background-color 0.3s ease;
+            position: relative;
+            border-bottom: 1px solid rgba(25, 20, 20, 0.14);
+            transition: background-color 0.3s ease, border-color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .index-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 0px;
+            background-color: var(--row-color, #191414);
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .index-row:hover {
+            background-color: var(--row-tint, rgba(25, 20, 20, 0.04));
+            border-color: var(--row-color, #191414);
+            padding-left: 16px;
+        }
+
+        .index-row:hover::before {
+            width: 6px;
         }
 
         .index-row-title {
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
         }
 
-        .index-row:hover {
-            border-color: rgba(230, 40, 0, 0.55);
-        }
-
         .index-row:hover .index-row-title {
-            transform: translateX(8px);
-            color: var(--accent-orange);
+            transform: translateX(6px);
         }
 
-        .index-row:hover .index-row-category,
-        .index-row:hover .index-row-year {
-            color: var(--text-dark);
+        .swatch-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background-color: var(--row-color, #191414);
+            flex-shrink: 0;
+            border: 1px solid rgba(25, 20, 20, 0.15);
+            transition: transform 0.25s ease;
         }
 
-        .index-row-category,
-        .index-row-year {
-            transition: color 0.3s ease;
+        .index-row:hover .swatch-dot {
+            transform: scale(1.35);
         }
 
-  
+        /* Wordmark gigante del Hero */
         .mega-wordmark {
             font-family: 'Space Grotesk', "Helvetica Neue", Helvetica, Arial, sans-serif;
             font-weight: 700;
-            line-height: 0.82;
+            line-height: 0.86;
             letter-spacing: -0.055em;
-            font-size: clamp(3.2rem, 13.8vw, 15.5rem);
-            color: #000000;
+            font-size: clamp(2.6rem, 11.2vw, 12.8rem);
+            color: var(--hero-text);
             user-select: none;
             white-space: nowrap;
+            transition: color 0.35s ease;
         }
 
-       
+        /* Lockup grande del logo + © 2026 fusionado en el Hero */
+        .hero-lockup-logo {
+            height: clamp(3.2rem, 7.5vw, 6.2rem);
+            width: auto;
+            object-fit: contain;
+            display: block;
+            mix-blend-mode: multiply;
+            transition: filter 0.35s ease;
+        }
+
+        .hero-lockup-year {
+            font-family: 'Space Grotesk', "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.8rem, 6.8vw, 5.8rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            color: var(--hero-text);
+            white-space: nowrap;
+            user-select: none;
+            transition: color 0.35s ease;
+        }
+
+        body[data-theme="spectrum"] .hero-lockup-logo {
+            mix-blend-mode: screen;
+            filter: invert(1);
+        }
+
+        /* Footer exacto al estilo original */
         .footer-logo-img {
             height: 56px;
             width: auto;
@@ -127,26 +271,37 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #ffffff;
+            background: #F3F3F0;
         }
         ::-webkit-scrollbar-thumb {
-            background: #d4d4d4;
+            background: #c8c8c2;
             border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #e62800;
+            background: #191414;
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.col-span-2{grid-column:span 2 / span 2}.col-span-4{grid-column:span 4 / span 4}.col-span-6{grid-column:span 6 / span 6}.mx-auto{margin-left:auto;margin-right:auto}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.min-h-\[260px\]{min-height:260px}.min-h-screen{min-height:100vh}.w-2\.5{width:0.625rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-x-5{column-gap:1.25rem}.gap-y-2{row-gap:0.5rem}.scroll-smooth{scroll-behavior:smooth}.rounded-full{border-radius:9999px}.border-b{border-bottom-width:1px}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/15{border-color:rgb(0 0 0 / 0.15)}.bg-\[\#000000\]{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-\[\#e62800\]{--tw-bg-opacity:1;background-color:rgb(230 40 0 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-6{padding-top:1.5rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[14\.4px\]{font-size:14.4px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.text-\[\#666666\]{--tw-text-opacity:1;color:rgb(102 102 102 / var(--tw-text-opacity, 1))}.text-\[\#e62800\]{--tw-text-opacity:1;color:rgb(230 40 0 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.opacity-80{opacity:0.8}.opacity-90{opacity:0.9}.hover\:opacity-100:hover{opacity:1}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-4{grid-column:span 4 / span 4}.sm\:col-span-6{grid-column:span 6 / span 6}.sm\:grid{display:grid}.sm\:min-h-\[340px\]{min-height:340px}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-end{align-items:flex-end}.sm\:gap-4{gap:1rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:pb-10{padding-bottom:2.5rem}.sm\:pt-14{padding-top:3.5rem}.sm\:pt-8{padding-top:2rem}.sm\:text-right{text-align:right}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:px-10{padding-left:2.5rem;padding-right:2.5rem}}</style></head>
-<body class="min-h-screen flex flex-col bg-white text-black">
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.z-10{z-index:10}.col-span-2{grid-column:span 2 / span 2}.col-span-4{grid-column:span 4 / span 4}.col-span-6{grid-column:span 6 / span 6}.mx-auto{margin-left:auto;margin-right:auto}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.min-h-\[280px\]{min-height:280px}.min-h-screen{min-height:100vh}.w-2\.5{width:0.625rem}.w-full{width:100%}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-x-5{column-gap:1.25rem}.gap-y-2{row-gap:0.5rem}.gap-y-2\.5{row-gap:0.625rem}.scroll-smooth{scroll-behavior:smooth}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[\#191414\]\/20{border-color:rgb(25 20 20 / 0.2)}.border-black\/15{border-color:rgb(0 0 0 / 0.15)}.bg-\[\#009640\]{--tw-bg-opacity:1;background-color:rgb(0 150 64 / var(--tw-bg-opacity, 1))}.bg-\[\#0381ED\]{--tw-bg-opacity:1;background-color:rgb(3 129 237 / var(--tw-bg-opacity, 1))}.bg-\[\#4100F5\]{--tw-bg-opacity:1;background-color:rgb(65 0 245 / var(--tw-bg-opacity, 1))}.bg-\[\#9BF0E1\]{--tw-bg-opacity:1;background-color:rgb(155 240 225 / var(--tw-bg-opacity, 1))}.bg-\[\#AE78D2\]{--tw-bg-opacity:1;background-color:rgb(174 120 210 / var(--tw-bg-opacity, 1))}.bg-\[\#CEF932\]{--tw-bg-opacity:1;background-color:rgb(206 249 50 / var(--tw-bg-opacity, 1))}.bg-\[\#F037A5\]{--tw-bg-opacity:1;background-color:rgb(240 55 165 / var(--tw-bg-opacity, 1))}.bg-\[\#F3F3F0\]{--tw-bg-opacity:1;background-color:rgb(243 243 240 / var(--tw-bg-opacity, 1))}.bg-\[\#FBD12C\]{--tw-bg-opacity:1;background-color:rgb(251 209 44 / var(--tw-bg-opacity, 1))}.bg-\[\#FC7B00\]{--tw-bg-opacity:1;background-color:rgb(252 123 0 / var(--tw-bg-opacity, 1))}.bg-\[\#FF0C31\]{--tw-bg-opacity:1;background-color:rgb(255 12 49 / var(--tw-bg-opacity, 1))}.bg-\[\#FF4632\]{--tw-bg-opacity:1;background-color:rgb(255 70 50 / var(--tw-bg-opacity, 1))}.bg-\[\#FF9FF3\]{--tw-bg-opacity:1;background-color:rgb(255 159 243 / var(--tw-bg-opacity, 1))}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-6{padding-top:1.5rem}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[14\.4px\]{font-size:14.4px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-tighter{letter-spacing:-0.05em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#191414\]{--tw-text-opacity:1;color:rgb(25 20 20 / var(--tw-text-opacity, 1))}.text-\[\#5a5a55\]{--tw-text-opacity:1;color:rgb(90 90 85 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.opacity-40{opacity:0.4}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-4{grid-column:span 4 / span 4}.sm\:col-span-6{grid-column:span 6 / span 6}.sm\:inline{display:inline}.sm\:grid{display:grid}.sm\:min-h-\[360px\]{min-height:360px}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:gap-7{gap:1.75rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:pb-10{padding-bottom:2.5rem}.sm\:pt-14{padding-top:3.5rem}.sm\:pt-8{padding-top:2rem}.sm\:text-right{text-align:right}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-10{padding-left:2.5rem;padding-right:2.5rem}}</style></head>
+<body data-theme="mix" class="min-h-screen flex flex-col bg-[#F3F3F0] text-[#191414]">
 
-    <!-- 1. CABECERA SUPERIOR DE IMPACTO (FRANJA NARANJA ROJIZO #e62800) -->
-    <header class="w-full bg-[#e62800] text-black px-5 sm:px-8 lg:px-10 pt-6 pb-8 sm:pt-8 sm:pb-10">
-        <div class="max-w-7xl mx-auto flex flex-col justify-between min-h-[260px] sm:min-h-[340px]">
+    <!-- 1. CABECERA SUPERIOR INTERACTIVA (TEMAS: MIX / LIME / TANGERINE / SPECTRUM) -->
+    <header class="hero-band w-full px-5 sm:px-8 lg:px-10 pt-6 pb-8 sm:pt-8 sm:pb-10">
+        <!-- Franjas verticales de color swatch para el tema MIX -->
+        <div class="hero-stripes" aria-hidden="true">
+            <div style="background-color: #4100F5;"></div>
+            <div style="background-color: #CDF564;"></div>
+            <div style="background-color: #FF4632;"></div>
+            <div style="background-color: #9BF0E1;"></div>
+            <div style="background-color: #F037A5;"></div>
+        </div>
 
-            <!-- Barra superior de navegación / redes y subtítulo con correo -->
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 text-[13px] sm:text-sm font-medium reveal is-visible" style="transition-delay: 40ms;">
+        <div class="relative z-10 max-w-7xl mx-auto flex flex-col justify-between min-h-[280px] sm:min-h-[360px]">
+
+            <!-- Barra superior: navegación/redes + selector de paletas + correo -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-[13px] sm:text-sm font-semibold reveal is-visible" style="transition-delay: 40ms;">
                 <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Redes y navegación">
+                    <a href="#proyectos" class="editorial-link uppercase tracking-wider text-xs font-bold">Index</a>
+                    <span class="opacity-40 hidden sm:inline">/</span>
                     <a href="https://hephaestusmetalslinger.tumblr.com/" target="_blank" rel="noopener noreferrer" class="editorial-link">Tumblr</a>
                     <a href="https://www.behance.net/rubenbonetg" target="_blank" rel="noopener noreferrer" class="editorial-link">Behance</a>
                     <a href="http://instagram.com/metaleclos" target="_blank" rel="noopener noreferrer" class="editorial-link">Instagram</a>
@@ -154,240 +309,220 @@
                     <a href="mailto:rubenbonet.design@outlook.com" class="editorial-link">Contact</a>
                 </nav>
 
-                <div class="sm:text-right flex flex-col sm:items-end gap-0.5">
-                    <span class="font-semibold tracking-tight">Graphic Design &amp; Typography</span>
-                    <a href="mailto:rubenbonet.design@outlook.com" class="editorial-link opacity-90 hover:opacity-100">
-                        rubenbonet.design@outlook.com
-                    </a>
+                <!-- Selector interactivo de temas del banner -->
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Cambiar color del banner">
+                    <button type="button" class="theme-btn active" data-set-theme="mix">MIX</button>
+                    <button type="button" class="theme-btn" data-set-theme="lime">LIME</button>
+                    <button type="button" class="theme-btn" data-set-theme="tangerine">TANGERINE</button>
+                    <button type="button" class="theme-btn" data-set-theme="spectrum">SPECTRUM</button>
                 </div>
             </div>
 
-            <!-- Wordmark gigante RUBEN BONET en negro -->
-            <div class="pt-10 sm:pt-14 reveal is-visible" style="transition-delay: 120ms;">
-                <h1 class="mega-wordmark tracking-tighter uppercase">RUBEN BONET</h1>
+            <!-- Wordmark gigante RUBÉN BONET G. + Logo y © 2026 fusionados -->
+            <div class="pt-10 sm:pt-14 flex flex-col gap-5 sm:gap-7 reveal is-visible" style="transition-delay: 120ms;">
+                <h1 class="mega-wordmark tracking-tighter uppercase">RUBÉN BONET G.</h1>
+
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <img src="index_archivos/image020.jpg" alt="Logo Rubén Bonet G." class="hero-lockup-logo" onerror="this.style.display='none'; document.getElementById('hero-logo-fallback-svg').style.display='block';" style="display: none;">
+                    <svg id="hero-logo-fallback-svg" class="hero-lockup-logo hidden" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rubén Bonet G." style="display: block;">
+                        <path d="M40 12C33 12 29 18 29 24C29 29 33 34 37 37C30 39 21 35 16 26C13 20 19 14 24 18C26 20 27 23 27 23" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                        <path d="M40 12C47 12 51 18 51 24C51 29 47 34 43 37C50 39 59 35 64 26C67 20 61 14 56 18C54 20 53 23 53 23" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                        <path d="M40 68C33 68 29 62 29 56C29 51 33 46 37 43C30 41 21 45 16 54C13 60 19 66 24 62C26 60 27 57 27 57" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                        <path d="M40 68C47 68 51 62 51 56C51 51 47 46 43 43C50 41 59 45 64 54C67 60 61 66 56 62C54 60 53 57 53 57" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"></path>
+                    </svg>
+                    <span class="hero-lockup-year">© 2026</span>
+                </div>
             </div>
 
         </div>
     </header>
 
- 
+    <!-- 2. SECCIÓN DE PROYECTOS EN ÍNDICE EDITORIAL (WHITE SMOKE #F3F3F0) -->
     <main id="proyectos" class="flex-1 w-full px-5 sm:px-8 lg:px-10 py-16 sm:py-24 max-w-6xl mx-auto">
 
-  
-        <div class="hidden sm:grid grid-cols-12 gap-4 pb-4 border-b border-black/15 text-[11px] uppercase tracking-[0.2em] text-[#666666] font-medium reveal is-visible" style="transition-delay: 180ms;">
+        <!-- Cabecera discreta de columnas -->
+        <div class="hidden sm:grid grid-cols-12 gap-4 pb-4 border-b border-[#191414]/20 text-[11px] uppercase tracking-[0.2em] text-[#5a5a55] font-semibold reveal is-visible" style="transition-delay: 160ms;">
             <div class="col-span-4">Category</div>
             <div class="col-span-6">Index &amp; Project</div>
             <div class="col-span-2 text-right">Year</div>
         </div>
 
-       
+        <!-- Lista de 12 proyectos en orden con color swatch único -->
         <div id="project-index" class="flex flex-col">
 
-            <!-- 01. Loving Castle (2026 - reciente) -->
-            <a href="https://www.behance.net/gallery/257860251/Loving-Castle-EXPERIMENTAL-SCRIPT-FONT" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal is-visible" style="transition-delay: 180ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Experimental Script Font
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-[#e62800]">
-                    <span class="font-mono text-sm sm:text-base opacity-80">01.</span>
+            <!-- 01. Loving Castle — Lime (#CEF932) -->
+            <a href="https://www.behance.net/gallery/257860251/Loving-Castle-EXPERIMENTAL-SCRIPT-FONT" target="_blank" rel="noopener noreferrer" style="--row-color: #CEF932; --row-tint: rgba(206, 249, 50, 0.22); transition-delay: 160ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal is-visible">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Experimental Script Font</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">01.</span>
                     <span>Loving Castle</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2026
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2026</span>
             </a>
 
-            <!-- 02. Het Oude Stadhuis (The Hague) (2025 - reciente) -->
-            <a href="https://www.behance.net/gallery/248681409/Het-Oude-Stadhuis-%28The-Hague%29" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal is-visible" style="transition-delay: 235ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Typography / Print
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-[#e62800]">
-                    <span class="font-mono text-sm sm:text-base opacity-80">02.</span>
+            <!-- 02. Het Oude Stadhuis (The Hague) — Blue (#0381ED) -->
+            <a href="https://www.behance.net/gallery/248681409/Het-Oude-Stadhuis-%28The-Hague%29" target="_blank" rel="noopener noreferrer" style="--row-color: #0381ED; --row-tint: rgba(3, 129, 237, 0.12); transition-delay: 215ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal is-visible">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Typography / Print</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">02.</span>
                     <span>Het Oude Stadhuis (The Hague)</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2025
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2025</span>
             </a>
 
-            <!-- 03. flowerpot collection (2025 - reciente) -->
-            <a href="https://www.behance.net/gallery/252442449/flowerpot-collection" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal is-visible" style="transition-delay: 290ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Collection / Visual Art
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-[#e62800]">
-                    <span class="font-mono text-sm sm:text-base opacity-80">03.</span>
+            <!-- 03. flowerpot collection — Safety Orange (#FC7B00) -->
+            <a href="https://www.behance.net/gallery/252442449/flowerpot-collection" target="_blank" rel="noopener noreferrer" style="--row-color: #FC7B00; --row-tint: rgba(252, 123, 0, 0.12); transition-delay: 270ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Collection / Visual Art</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">03.</span>
                     <span>flowerpot collection</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2025
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2025</span>
             </a>
 
-            <!-- 04. PHANTOM (2025 - reciente) -->
-            <a href="https://www.behance.net/gallery/223258703/PHANTOM" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 345ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Graphic Design / Motion
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-[#e62800]">
-                    <span class="font-mono text-sm sm:text-base opacity-80">04.</span>
+            <!-- 04. PHANTOM — Plum Web (#FF9FF3) -->
+            <a href="https://www.behance.net/gallery/223258703/PHANTOM" target="_blank" rel="noopener noreferrer" style="--row-color: #FF9FF3; --row-tint: rgba(255, 159, 243, 0.22); transition-delay: 325ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Graphic Design / Motion</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">04.</span>
                     <span>PHANTOM</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2025
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2024</span>
             </a>
 
-            <!-- 08. The Mystic (2024) -->
-            <a href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 400ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Typography / Illustration
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">08.</span>
-                    <span>The Mystic</span>
+            <!-- 05. Angels Vision — Mango (#FBD12C) -->
+            <a href="https://www.behance.net/gallery/203136513/Angels-Vision" target="_blank" rel="noopener noreferrer" style="--row-color: #FBD12C; --row-tint: rgba(251, 209, 44, 0.22); transition-delay: 380ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Visual Direction / Print</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">05.</span>
+                    <span>Angels Vision</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2024
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2024</span>
             </a>
 
-            <!-- 06. Phantom Chrysalide Series (2024) -->
-            <a href="https://www.behance.net/gallery/205137417/Phantom-Chrysalide-Series" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 455ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Series / Editorial
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">06.</span>
+            <!-- 06. Phantom Chrysalide Series — Pigment Green (#009640) -->
+            <a href="https://www.behance.net/gallery/205137417/Phantom-Chrysalide-Series" target="_blank" rel="noopener noreferrer" style="--row-color: #009640; --row-tint: rgba(0, 150, 64, 0.12); transition-delay: 435ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Series / Editorial</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">06.</span>
                     <span>Phantom Chrysalide Series</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2024
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2024</span>
             </a>
 
-            <!-- 07. Sirene y2k (2024) -->
-            <a href="https://www.behance.net/gallery/202958879/Sirene-y2k" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 510ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Graphic Design / Y2K
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">07.</span>
+            <!-- 07. Sirene y2k — Imperial Red (#FF0C31) -->
+            <a href="https://www.behance.net/gallery/202958879/Sirene-y2k" target="_blank" rel="noopener noreferrer" style="--row-color: #FF0C31; --row-tint: rgba(255, 12, 49, 0.11); transition-delay: 490ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Graphic Design / Y2K</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">07.</span>
                     <span>Sirene y2k</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2024
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2024</span>
             </a>
 
-            <!-- 08. The Mystic (2023) -->
-            <a href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 565ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Typography / Illustration
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">08.</span>
+            <!-- 08. The Mystic — Lavender Floral (#AE78D2) -->
+            <a href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener noreferrer" style="--row-color: #AE78D2; --row-tint: rgba(174, 120, 210, 0.16); transition-delay: 545ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Typography / Illustration</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">08.</span>
                     <span>The Mystic</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2023
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2024</span>
             </a>
 
-            <!-- 09. Bubble (2023) -->
-            <a href="https://www.behance.net/gallery/181154701/Bubble" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 620ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Typeface / Poster
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">09.</span>
+            <!-- 09. Bubble — Klein Blue (#4100F5) -->
+            <a href="https://www.behance.net/gallery/181154701/Bubble" target="_blank" rel="noopener noreferrer" style="--row-color: #4100F5; --row-tint: rgba(65, 0, 245, 0.11); transition-delay: 600ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Typeface / Poster</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">09.</span>
                     <span>Bubble</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2023
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2023</span>
             </a>
 
-            <!-- 10. Seraph (2022) -->
-            <a href="https://www.behance.net/gallery/146319537/Seraph" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 675ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Graphic Design
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">10.</span>
+            <!-- 10. Seraph — Aquamarine (#9BF0E1) -->
+            <a href="https://www.behance.net/gallery/146319537/Seraph" target="_blank" rel="noopener noreferrer" style="--row-color: #9BF0E1; --row-tint: rgba(155, 240, 225, 0.28); transition-delay: 655ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Graphic Design</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">10.</span>
                     <span>Seraph</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2022
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2022</span>
             </a>
 
-            <!-- 11. Because I Love You (2022) -->
-            <a href="https://www.behance.net/gallery/141174543/-Because-i-love-you-i-made-a-heart-for-you-" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 730ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Art / Personal
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">11.</span>
+            <!-- 11. Because I Love You — Fuchsia (#F037A5) -->
+            <a href="https://www.behance.net/gallery/141174543/-Because-i-love-you-i-made-a-heart-for-you-" target="_blank" rel="noopener noreferrer" style="--row-color: #F037A5; --row-tint: rgba(240, 55, 165, 0.12); transition-delay: 710ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Art / Personal</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">11.</span>
                     <span>Because I Love You</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2022
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2022</span>
             </a>
 
-            <!-- 12. KONAMI (2021) -->
-            <a href="https://www.behance.net/gallery/164972837/KONAMI-AND-KONAMIS-INFERNO-FROM-2021" target="_blank" rel="noopener noreferrer" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-5 border-b border-black/10 reveal" style="transition-delay: 785ms;">
-                <span class="index-row-category sm:col-span-4 text-xs sm:text-sm italic text-[#666666]">
-                    Visual Archive
-                </span>
-                <div class="index-row-title sm:col-span-6 flex items-baseline gap-3 text-lg sm:text-xl font-medium text-black">
-                    <span class="font-mono text-sm sm:text-base text-[#666666]">12.</span>
+            <!-- 12. KONAMI — Tangerine (#FF4632) -->
+            <a href="https://www.behance.net/gallery/164972837/KONAMI-AND-KONAMIS-INFERNO-FROM-2021" target="_blank" rel="noopener noreferrer" style="--row-color: #FF4632; --row-tint: rgba(255, 70, 50, 0.12); transition-delay: 765ms;" class="index-row group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-center py-5 reveal">
+                <span class="sm:col-span-4 text-xs sm:text-sm italic text-[#5a5a55]">Visual Archive</span>
+                <div class="index-row-title sm:col-span-6 flex items-center gap-3 text-lg sm:text-xl font-semibold text-[#191414]">
+                    <span class="swatch-dot"></span>
+                    <span class="font-mono text-sm sm:text-base text-[#5a5a55]">12.</span>
                     <span>KONAMI</span>
                 </div>
-                <span class="index-row-year sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#666666]">
-                    2021
-                </span>
+                <span class="sm:col-span-2 sm:text-right font-mono text-xs sm:text-sm italic text-[#5a5a55]">2021</span>
             </a>
 
         </div>
 
-      
-        <div class="flex flex-wrap items-center gap-6 pt-12 text-xs sm:text-sm text-[#666666] font-mono reveal">
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#e62800]"></span>
-                <span>2025–2026</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#000000]"></span>
-                <span>2021–2024</span>
-            </div>
+        <!-- Leyenda de swatches inferior -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-12 text-xs text-[#5a5a55] font-mono reveal">
+            <span class="uppercase tracking-widest font-semibold text-[#191414]">Palette Index:</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#CEF932] border border-black/15"></span>Lime</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#0381ED]"></span>Blue</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FC7B00]"></span>Safety Orange</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF9FF3]"></span>Plum</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FBD12C]"></span>Mango</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#009640]"></span>Pigment Green</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF0C31]"></span>Imperial Red</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#AE78D2]"></span>Lavender</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#4100F5]"></span>Klein Blue</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9BF0E1] border border-black/15"></span>Aquamarine</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F037A5]"></span>Fuchsia</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF4632]"></span>Tangerine</span>
         </div>
     </main>
 
-  
-    <footer class="w-full bg-white px-5 sm:px-8 lg:px-10 pb-10 pt-6">
+    <!-- 3. FOOTER MINIMALISTA ALINEADO A LA DERECHA (ESTILO ORIGINAL) -->
+    <footer class="w-full bg-[#F3F3F0] px-5 sm:px-8 lg:px-10 pb-10 pt-6">
         <div class="max-w-6xl mx-auto flex justify-end reveal">
             <div class="flex flex-col items-end gap-2">
 
-          
+                <!-- Composición exacta: Logo + © 2026 -->
                 <div class="flex flex-row items-center justify-center" style="gap: 0.85rem;">
-                  
                     <img src="index_archivos/image020.jpg" alt="Logo Rubén Bonet" class="footer-logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback-svg').style.display='block';" style="display: none;">
                     <svg id="logo-fallback-svg" class="footer-logo-img hidden" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rubén Bonet" style="display: block;">
                         <path d="M40 12C33 12 29 18 29 24C29 29 33 34 37 37C30 39 21 35 16 26C13 20 19 14 24 18C26 20 27 23 27 23" stroke="#000000" stroke-width="6.5" stroke-linecap="round"></path>
                         <path d="M40 12C47 12 51 18 51 24C51 29 47 34 43 37C50 39 59 35 64 26C67 20 61 14 56 18C54 20 53 23 53 23" stroke="#000000" stroke-width="6.5" stroke-linecap="round"></path>
                         <path d="M40 68C33 68 29 62 29 56C29 51 33 46 37 43C30 41 21 45 16 54C13 60 19 66 24 62C26 60 27 57 27 57" stroke="#000000" stroke-width="6.5" stroke-linecap="round"></path>
                         <path d="M40 68C47 68 51 62 51 56C51 51 47 46 43 43C50 41 59 45 64 54C67 60 61 66 56 62C54 60 53 57 53 57" stroke="#000000" stroke-width="6.5" stroke-linecap="round"></path>
-                        <circle cx="40" cy="24" r="3.5" fill="#FFFFFF"></circle>
-                        <circle cx="40" cy="56" r="3.5" fill="#FFFFFF"></circle>
+                        <circle cx="40" cy="24" r="3.5" fill="#F3F3F0"></circle>
+                        <circle cx="40" cy="56" r="3.5" fill="#F3F3F0"></circle>
                     </svg>
 
                     <span class="footer-year-text">© 2026</span>
                 </div>
 
-              
+                <!-- Enlaces sociales con subrayado animado -->
                 <div class="flex flex-wrap justify-end items-center gap-4 text-[14.4px] text-black">
                     <a href="https://hephaestusmetalslinger.tumblr.com/" target="_blank" rel="noopener noreferrer" class="editorial-link">Tumblr</a>
                     <a href="https://www.behance.net/rubenbonetg" target="_blank" rel="noopener noreferrer" class="editorial-link">Behance</a>
@@ -400,18 +535,28 @@
         </div>
     </footer>
 
-   
+    <!-- SCRIPT: ANIMACIÓN DE ENTRADA + SELECTOR DE PALETAS -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const revealElements = document.querySelectorAll('.reveal');
+            // 1. Selector de temas en vivo
+            const themeButtons = document.querySelectorAll('[data-set-theme]');
+            themeButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedTheme = btn.getAttribute('data-set-theme');
+                    document.body.setAttribute('data-theme', selectedTheme);
 
-          
-            const indexRows = document.querySelectorAll('#project-index .index-row');
-            indexRows.forEach((row, index) => {
-                row.style.transitionDelay = `${180 + index * 55}ms`;
+                    themeButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
             });
 
-           
+            // 2. Animación de entrada escalonada
+            const revealElements = document.querySelectorAll('.reveal');
+            const indexRows = document.querySelectorAll('#project-index .index-row');
+            indexRows.forEach((row, index) => {
+                row.style.transitionDelay = `${160 + index * 55}ms`;
+            });
+
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
