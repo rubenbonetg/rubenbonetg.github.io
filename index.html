@@ -35,11 +35,11 @@
         .hero-banner {
             position: relative;
             width: 100%;
-            min-height: 56vh;
-            padding: 2rem 4% 3rem;
+            height: auto;
+            padding: 1.5rem 4% 1.75rem;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: center;
             color: #000000;
             overflow: hidden;
             transition: background 0.4s ease, color 0.4s ease;
@@ -79,12 +79,29 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 1rem;
             z-index: 2;
             opacity: 0;
             transform: translateY(14px);
             animation: fadeUp 0.8s ease forwards;
+        }
+
+        .hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.75rem;
+            margin-left: auto;
+        }
+
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-top: 0.25rem;
         }
 
         .top-nav {
@@ -144,35 +161,16 @@
             color: #FFFFFF;
         }
 
-        .hero-center {
-            margin-top: auto;
-            padding-top: 3.5rem;
-            z-index: 2;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 9.5vw, 9.2rem);
-            font-weight: 800;
-            line-height: 0.9;
-            letter-spacing: -0.04em;
-            text-transform: uppercase;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 0.9s ease 0.12s forwards;
-        }
-
         .hero-lockup {
-            margin-top: 1.25rem;
+            margin-top: 0;
             display: flex;
             align-items: center;
-            gap: 1.1rem;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeUp 0.9s ease 0.24s forwards;
+            justify-content: flex-end;
+            gap: 0.6rem;
         }
 
         .hero-lockup-logo {
-            height: clamp(54px, 7vw, 92px);
+            height: 38px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -181,10 +179,11 @@
         }
 
         .hero-lockup-year {
-            font-size: clamp(2.4rem, 5.5vw, 5rem);
+            font-size: 1.5rem;
             font-weight: 800;
             line-height: 1;
             letter-spacing: -0.03em;
+            white-space: nowrap;
         }
 
         /* --- SEAMLESS FULL-BLEED PANTONE / HEX STRIP GALLERY --- */
@@ -199,7 +198,8 @@
             display: flex;
             flex-direction: row;
             width: 100%;
-            height: clamp(560px, 78vh, 820px);
+            min-height: 82vh;
+            height: calc(100vh - 125px);
             margin: 0;
             padding: 0;
         }
@@ -362,8 +362,32 @@
 
         @media (max-width: 560px) {
             .hero-banner {
-                min-height: 48vh;
-                padding: 1.5rem 5% 2.25rem;
+                padding: 1.25rem 5% 1.5rem;
+            }
+
+            .hero-topbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.1rem;
+            }
+
+            .hero-right {
+                width: 100%;
+                align-items: flex-start;
+                margin-left: 0;
+                gap: 0.65rem;
+            }
+
+            .hero-lockup {
+                justify-content: flex-start;
+            }
+
+            .hero-lockup-logo {
+                height: 34px;
+            }
+
+            .hero-lockup-year {
+                font-size: 1.35rem;
             }
         }
     </style>
@@ -382,19 +406,18 @@
                 <a href="mailto:rubenbonet.design@outlook.com">Contact</a>
             </nav>
 
-            <div class="theme-switcher" role="group" aria-label="Cambiar paleta del banner">
-                <button class="theme-btn active" data-theme="theme-mix" type="button"><span>Mix</span></button>
-                <button class="theme-btn" data-theme="theme-lime" type="button"><span>Lime</span></button>
-                <button class="theme-btn" data-theme="theme-tangerine" type="button"><span>Tangerine</span></button>
-                <button class="theme-btn" data-theme="theme-metal" type="button"><span>métaléclos</span></button>
-            </div>
-        </div>
+            <div class="hero-right">
+                <div class="theme-switcher" role="group" aria-label="Cambiar paleta del banner">
+                    <button class="theme-btn active" data-theme="theme-mix" type="button"><span>Mix</span></button>
+                    <button class="theme-btn" data-theme="theme-lime" type="button"><span>Lime</span></button>
+                    <button class="theme-btn" data-theme="theme-tangerine" type="button"><span>Tangerine</span></button>
+                    <button class="theme-btn" data-theme="theme-metal" type="button"><span>métaléclos</span></button>
+                </div>
 
-        <div class="hero-center">
-            <h1 class="hero-title">RUBÉN BONET G.</h1>
-            <div class="hero-lockup">
-                <img class="hero-lockup-logo" src="https://rubenbonetg.github.io/index_archivos/image020.png" alt="Logo Rubén Bonet G.">
-                <span class="hero-lockup-year">© 2026</span>
+                <div class="hero-lockup">
+                    <img class="hero-lockup-logo" src="https://rubenbonetg.github.io/index_archivos/image020.png" alt="Logo Rubén Bonet G.">
+                    <span class="hero-lockup-year">© 2026</span>
+                </div>
             </div>
         </div>
     </header>
