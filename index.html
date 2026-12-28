@@ -74,10 +74,13 @@
             color: #000000;
         }
 
-        /* Tema SPECTRUM (Degradado oscuro) */
-        .hero-banner.theme-spectrum {
-            background: linear-gradient(135deg, #191414 0%, #4100F5 38%, #FF4632 75%, #FBD12C 100%);
-            color: #FFFFFF;
+        /* Tema METAL (Gris metalizado con reflejos de color) */
+        .hero-banner.theme-metal {
+            background:
+                radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.6), transparent 45%),
+                radial-gradient(circle at 82% 70%, rgba(155, 240, 225, 0.35), transparent 50%),
+                linear-gradient(125deg, #b8bec6 0%, #cfd5dd 35%, #9ea6b2 68%, #c9ced6 100%);
+            color: #000000;
         }
 
         /* Barra superior: navegación + selector de tema */
@@ -146,12 +149,9 @@
 
         .theme-btn.active,
         .theme-btn:hover {
-            background: currentColor;
-        }
-
-        .theme-btn.active span,
-        .theme-btn:hover span {
-            filter: invert(1);
+            background: #000000;
+            border-color: #000000;
+            color: #FFFFFF;
         }
 
         /* Título gigante + Logo fusionado debajo */
@@ -190,11 +190,6 @@
             mix-blend-mode: multiply;
             filter: contrast(1.15);
             transition: filter 0.4s ease, mix-blend-mode 0.4s ease;
-        }
-
-        .hero-banner.theme-spectrum .hero-lockup-logo {
-            mix-blend-mode: screen;
-            filter: invert(1) contrast(1.15);
         }
 
         .hero-lockup-year {
@@ -459,7 +454,7 @@
 </head>
 <body>
 
-    <header class="hero-banner theme-mix" id="heroBanner">
+    <header class="hero-banner theme-metal" id="heroBanner">
         <div class="hero-topbar">
             <nav class="top-nav" aria-label="Navegación principal">
                 <a href="#index">Index</a>
@@ -471,21 +466,17 @@
             </nav>
 
             <div class="theme-switcher" role="group" aria-label="Cambiar paleta del banner">
-                <button class="theme-btn active" data-theme="theme-mix" type="button"><span>Mix</span></button>
+                <button class="theme-btn" data-theme="theme-mix" type="button"><span>Mix</span></button>
                 <button class="theme-btn" data-theme="theme-lime" type="button"><span>Lime</span></button>
                 <button class="theme-btn" data-theme="theme-tangerine" type="button"><span>Tangerine</span></button>
-                <button class="theme-btn" data-theme="theme-spectrum" type="button"><span>Spectrum</span></button>
+                <button class="theme-btn active" data-theme="theme-metal" type="button"><span>Metal</span></button>
             </div>
         </div>
 
         <div class="hero-center">
             <h1 class="hero-title">RUBÉN BONET G.</h1>
             <div class="hero-lockup">
-                <img
-                    class="hero-lockup-logo"
-                    src="https://rubenbonetg.github.io/index_archivos/image020.png"
-                    alt="Logo Rubén Bonet G."
-                >
+                <img class="hero-lockup-logo" src="https://rubenbonetg.github.io/index_archivos/image020.jpg" alt="Logo Rubén Bonet G.">
                 <span class="hero-lockup-year">© 2026</span>
             </div>
         </div>
@@ -499,84 +490,84 @@
         </div>
 
         <ul class="project-list" id="projectList">
-            <li class="project-row" style="--row-color: #FF0C31; --row-tint: rgba(255, 12, 49, 0.08);">
+            <li class="project-row" style="--row-color: #FF0C31; --row-tint: rgba(255, 12, 49, 0.08); animation-delay: 0.2s;">
                 <a class="project-link" href="https://www.behance.net/gallery/257860251/Loving-Castle-EXPERIMENTAL-SCRIPT-FONT" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Experimental Script Font</span>
                     <span class="col-title"><span class="project-num">01.</span>Loving Castle</span>
                     <span class="col-year">2026</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #4100F5; --row-tint: rgba(65, 0, 245, 0.07);">
+            <li class="project-row" style="--row-color: #4100F5; --row-tint: rgba(65, 0, 245, 0.07); animation-delay: 0.26s;">
                 <a class="project-link" href="https://www.behance.net/gallery/248681409/Het-Oude-Stadhuis-%28The-Hague%29" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Editorial / Visual Identity</span>
                     <span class="col-title"><span class="project-num">02.</span>Het Oude Stadhuis (The Hague)</span>
                     <span class="col-year">2025</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #009640; --row-tint: rgba(0, 150, 64, 0.08);">
+            <li class="project-row" style="--row-color: #009640; --row-tint: rgba(0, 150, 64, 0.08); animation-delay: 0.32s;">
                 <a class="project-link" href="https://www.behance.net/gallery/252442449/flowerpot-collection" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Object / Collection</span>
                     <span class="col-title"><span class="project-num">03.</span>flowerpot collection</span>
                     <span class="col-year">2025</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #FC7B00; --row-tint: rgba(252, 123, 0, 0.09);">
+            <li class="project-row" style="--row-color: #FC7B00; --row-tint: rgba(252, 123, 0, 0.09); animation-delay: 0.38s;">
                 <a class="project-link" href="https://www.behance.net/gallery/223258703/PHANTOM" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Motion / Graphic</span>
                     <span class="col-title"><span class="project-num">04.</span>PHANTOM</span>
                     <span class="col-year">2024</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #0381ED; --row-tint: rgba(3, 129, 237, 0.08);">
+            <li class="project-row" style="--row-color: #0381ED; --row-tint: rgba(3, 129, 237, 0.08); animation-delay: 0.44s;">
                 <a class="project-link" href="https://www.behance.net/gallery/203136513/Angels-Vision" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Visual Direction</span>
                     <span class="col-title"><span class="project-num">05.</span>Angels Vision</span>
                     <span class="col-year">2024</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #F037A5; --row-tint: rgba(240, 55, 165, 0.08);">
+            <li class="project-row" style="--row-color: #F037A5; --row-tint: rgba(240, 55, 165, 0.08); animation-delay: 0.5s;">
                 <a class="project-link" href="https://www.behance.net/gallery/205137417/Phantom-Chrysalide-Series" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Series / Mixed Media</span>
                     <span class="col-title"><span class="project-num">06.</span>Phantom Chrysalide Series</span>
                     <span class="col-year">2024</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #AE78D2; --row-tint: rgba(174, 120, 210, 0.1);">
+            <li class="project-row" style="--row-color: #AE78D2; --row-tint: rgba(174, 120, 210, 0.1); animation-delay: 0.56s;">
                 <a class="project-link" href="https://www.behance.net/gallery/202958879/Sirene-y2k" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Y2K / Typography</span>
                     <span class="col-title"><span class="project-num">07.</span>Sirene y2k</span>
                     <span class="col-year">2024</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #e62800; --row-tint: rgba(230, 40, 0, 0.08);">
+            <li class="project-row" style="--row-color: #e62800; --row-tint: rgba(230, 40, 0, 0.08); animation-delay: 0.62s;">
                 <a class="project-link" href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Graphic / Poster</span>
                     <span class="col-title"><span class="project-num">08.</span>The Mystic</span>
                     <span class="col-year">2024</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #9BF0E1; --row-tint: rgba(155, 240, 225, 0.22);">
+            <li class="project-row" style="--row-color: #9BF0E1; --row-tint: rgba(155, 240, 225, 0.22); animation-delay: 0.68s;">
                 <a class="project-link" href="https://www.behance.net/gallery/181154701/Bubble" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Type / Experimental</span>
                     <span class="col-title"><span class="project-num">09.</span>Bubble</span>
                     <span class="col-year">2023</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #FBD12C; --row-tint: rgba(251, 209, 44, 0.14);">
+            <li class="project-row" style="--row-color: #FBD12C; --row-tint: rgba(251, 209, 44, 0.14); animation-delay: 0.74s;">
                 <a class="project-link" href="https://www.behance.net/gallery/146319537/Seraph" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Identity / Graphic</span>
                     <span class="col-title"><span class="project-num">10.</span>Seraph</span>
                     <span class="col-year">2022</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #FF4632; --row-tint: rgba(255, 70, 50, 0.09);">
+            <li class="project-row" style="--row-color: #FF4632; --row-tint: rgba(255, 70, 50, 0.09); animation-delay: 0.8s;">
                 <a class="project-link" href="https://www.behance.net/gallery/141174543/-Because-i-love-you-i-made-a-heart-for-you-" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Editorial / Graphic</span>
                     <span class="col-title"><span class="project-num">11.</span>Because I Love You</span>
                     <span class="col-year">2022</span>
                 </a>
             </li>
-            <li class="project-row" style="--row-color: #191414; --row-tint: rgba(25, 20, 20, 0.07);">
+            <li class="project-row" style="--row-color: #191414; --row-tint: rgba(25, 20, 20, 0.07); animation-delay: 0.86s;">
                 <a class="project-link" href="https://www.behance.net/gallery/164972837/KONAMI-AND-KONAMIS-INFERNO-FROM-2021" target="_blank" rel="noopener">
                     <span class="col-cat"><span class="swatch"></span>Archive / Motion</span>
                     <span class="col-title"><span class="project-num">12.</span>KONAMI</span>
@@ -594,11 +585,7 @@
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-info">
-                <img
-                    class="footer-logo"
-                    src="https://rubenbonetg.github.io/index_archivos/image020.jpg"
-                    alt="Logo footer"
-                >
+                <img class="footer-logo" src="https://rubenbonetg.github.io/index_archivos/image020.jpg" alt="Logo footer">
                 <span class="footer-text">© 2026</span>
             </div>
 
@@ -614,20 +601,18 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Animación escalonada de entrada para los proyectos
             const rows = document.querySelectorAll('.project-row');
             rows.forEach((row, index) => {
                 row.style.animationDelay = `${0.2 + index * 0.06}s`;
             });
 
-            // Selector interactivo de temas del banner
             const heroBanner = document.getElementById('heroBanner');
             const themeButtons = document.querySelectorAll('.theme-btn');
 
             themeButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
                     const selectedTheme = btn.dataset.theme;
-                    heroBanner.classList.remove('theme-mix', 'theme-lime', 'theme-tangerine', 'theme-spectrum');
+                    heroBanner.classList.remove('theme-mix', 'theme-lime', 'theme-tangerine', 'theme-metal');
                     heroBanner.classList.add(selectedTheme);
 
                     themeButtons.forEach(b => b.classList.remove('active'));
