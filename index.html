@@ -217,7 +217,7 @@
             border: none;
             position: relative;
             overflow: hidden;
-            transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+            transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease, background-color 0.45s ease, color 0.45s ease;
             opacity: 0;
             transform: translateY(18px);
             animation: fadeUp 0.7s ease forwards;
@@ -304,101 +304,6 @@
             transform: translate(2px, -2px);
         }
 
-        /* --- LEGEND & FOOTER BAR --- */
-        .bottom-bar {
-            width: 100%;
-            background-color: var(--bg-page);
-            padding: 2rem 4% 2.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 2rem;
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-weight: 500;
-        }
-
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        .footer-content {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.55rem;
-            margin-left: auto;
-        }
-
-        .footer-info {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .footer-logo {
-            height: 56px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-            mix-blend-mode: multiply;
-            filter: contrast(1.15);
-        }
-
-        .footer-text {
-            font-weight: 800;
-            font-size: 2.5rem;
-            line-height: 1;
-            color: #000000;
-            letter-spacing: -0.03em;
-            white-space: nowrap;
-        }
-
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            color: #000000;
-            text-decoration: none;
-            font-size: 0.9rem;
-            position: relative;
-        }
-
-        .social-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1px;
-            bottom: 0;
-            left: 0;
-            background-color: #000000;
-            transition: width 0.3s ease;
-        }
-
-        .social-links a:hover::after {
-            width: 100%;
-        }
-
         /* --- ANIMATIONS --- */
         @keyframes fadeUp {
             to {
@@ -459,30 +364,6 @@
             .hero-banner {
                 min-height: 48vh;
                 padding: 1.5rem 5% 2.25rem;
-            }
-
-            .bottom-bar {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                padding: 2rem 5%;
-            }
-
-            .footer-content {
-                align-items: center;
-                margin-left: 0;
-            }
-
-            .footer-logo {
-                height: 44px;
-            }
-
-            .footer-text {
-                font-size: 2rem;
-            }
-
-            .social-links {
-                justify-content: center;
             }
         }
     </style>
@@ -703,18 +584,94 @@
         </div>
     </main>
 
-    <!-- LEGEND & ORIGINAL FOOTER -->
-    
-
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Animación escalonada de entrada para las 12 franjas
             const strips = document.querySelectorAll('.swatch-strip');
+
+            // Animación escalonada de entrada para las 12 franjas
             strips.forEach((strip, index) => {
                 strip.style.animationDelay = `${0.16 + index * 0.05}s`;
             });
 
-            // Selector de tema del hero banner
+            // Paletas dinámicas para las 12 franjas según el tema activo
+            const themePalettes = {
+                'theme-mix': [
+                    { bg: '#FF0C31', ink: '#FFFFFF' },
+                    { bg: '#4100F5', ink: '#CDF564' },
+                    { bg: '#009640', ink: '#FFFFFF' },
+                    { bg: '#FC7B00', ink: '#000000' },
+                    { bg: '#0381ED', ink: '#FFFFFF' },
+                    { bg: '#F037A5', ink: '#FFFFFF' },
+                    { bg: '#AE78D2', ink: '#000000' },
+                    { bg: '#e62800', ink: '#FBD12C' },
+                    { bg: '#9BF0E1', ink: '#000000' },
+                    { bg: '#FBD12C', ink: '#e62800' },
+                    { bg: '#FF4632', ink: '#FFFFFF' },
+                    { bg: '#191414', ink: '#FF4632' }
+                ],
+                'theme-lime': [
+                    { bg: '#CEF932', ink: '#000000' },
+                    { bg: '#004D25', ink: '#CEF932' },
+                    { bg: '#009640', ink: '#FFFFFF' },
+                    { bg: '#A8E61E', ink: '#000000' },
+                    { bg: '#143601', ink: '#D9FF66' },
+                    { bg: '#4CB944', ink: '#000000' },
+                    { bg: '#E6FF80', ink: '#0B3D12' },
+                    { bg: '#006B3C', ink: '#FFFFFF' },
+                    { bg: '#7CE000', ink: '#000000' },
+                    { bg: '#0A2E1A', ink: '#9EF01A' },
+                    { bg: '#2DC653', ink: '#000000' },
+                    { bg: '#061A0D', ink: '#CEF932' }
+                ],
+                'theme-tangerine': [
+                    { bg: '#E62800', ink: '#FFFFFF' },
+                    { bg: '#111111', ink: '#FF6B00' },
+                    { bg: '#FF5C00', ink: '#000000' },
+                    { bg: '#000000', ink: '#FF8533' },
+                    { bg: '#FF7B00', ink: '#000000' },
+                    { bg: '#24120B', ink: '#FF9E44' },
+                    { bg: '#FC4C02', ink: '#000000' },
+                    { bg: '#1A1A1A', ink: '#E62800' },
+                    { bg: '#FF9500', ink: '#000000' },
+                    { bg: '#0A0A0A', ink: '#FC7B00' },
+                    { bg: '#D93800', ink: '#FFFFFF' },
+                    { bg: '#191414', ink: '#FF5500' }
+                ],
+                'theme-metal': [
+                    { bg: '#111214', ink: '#FFFFFF' },
+                    { bg: '#CFD5DD', ink: '#111214' },
+                    { bg: '#3A3F47', ink: '#F3F4F6' },
+                    { bg: '#9EA6B2', ink: '#000000' },
+                    { bg: '#1F2227', ink: '#D1D5DB' },
+                    { bg: '#E5E7EB', ink: '#111214' },
+                    { bg: '#525864', ink: '#FFFFFF' },
+                    { bg: '#B8BEC6', ink: '#000000' },
+                    { bg: '#2B2F36', ink: '#E5E7EB' },
+                    { bg: '#838B98', ink: '#000000' },
+                    { bg: '#0D0E10', ink: '#B8BEC6' },
+                    { bg: '#6B7280', ink: '#FFFFFF' }
+                ]
+            };
+
+            const applyStripPalette = (themeName) => {
+                const palette = themePalettes[themeName];
+                if (!palette) return;
+
+                strips.forEach((strip, index) => {
+                    const colors = palette[index];
+                    if (!colors) return;
+
+                    strip.style.setProperty('--strip-bg', colors.bg);
+                    strip.style.setProperty('--strip-ink', colors.ink);
+
+                    const hexEl = strip.querySelector('.swatch-hex');
+                    if (hexEl) {
+                        hexEl.textContent = colors.bg;
+                    }
+                });
+            };
+
+            // Selector de tema del hero banner y las franjas
             const heroBanner = document.getElementById('heroBanner');
             const themeButtons = document.querySelectorAll('.theme-btn');
 
@@ -726,9 +683,12 @@
 
                     themeButtons.forEach((b) => b.classList.remove('active'));
                     btn.classList.add('active');
+
+                    applyStripPalette(selectedTheme);
                 });
             });
         });
     </script>
+
 
 </body></html>
