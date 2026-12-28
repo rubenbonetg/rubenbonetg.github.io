@@ -1,15 +1,13 @@
 <html lang="es"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <link rel="icon" href="index_archivos/r.ico" type="image/x-icon">
     <title>Rubén Bonet G.</title>
     <style>
+        /* --- BASE Y VARIABLES --- */
         :root {
             --bg-page: #F3F3F0;
             --text-main: #000000;
             --text-muted: #555555;
-            --accent: #e62800;
-            --border-color: rgba(0, 0, 0, 0.12);
         }
 
         * {
@@ -37,7 +35,7 @@
         .hero-banner {
             position: relative;
             width: 100%;
-            min-height: 62vh;
+            min-height: 56vh;
             padding: 2rem 4% 3rem;
             display: flex;
             flex-direction: column;
@@ -47,7 +45,6 @@
             transition: background 0.4s ease, color 0.4s ease;
         }
 
-        /* Tema MIX (Franjas verticales) */
         .hero-banner.theme-mix {
             background: linear-gradient(
                 90deg,
@@ -60,28 +57,24 @@
             color: #000000;
         }
 
-        /* Tema LIME */
         .hero-banner.theme-lime {
             background: #CEF932;
             color: #000000;
         }
 
-        /* Tema TANGERINE (Naranja rojizo) */
         .hero-banner.theme-tangerine {
             background: #e62800;
             color: #000000;
         }
 
-        /* Tema METAL (Gris metalizado con reflejos de color) */
         .hero-banner.theme-metal {
             background:
-                radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.6), transparent 45%),
+                radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.65), transparent 45%),
                 radial-gradient(circle at 82% 70%, rgba(155, 240, 225, 0.35), transparent 50%),
                 linear-gradient(125deg, #b8bec6 0%, #cfd5dd 35%, #9ea6b2 68%, #c9ced6 100%);
             color: #000000;
         }
 
-        /* Barra superior: navegación + selector de tema */
         .hero-topbar {
             display: flex;
             flex-wrap: wrap;
@@ -123,7 +116,6 @@
             width: 100%;
         }
 
-        /* Selector de temas */
         .theme-switcher {
             display: flex;
             flex-wrap: wrap;
@@ -152,15 +144,14 @@
             color: #FFFFFF;
         }
 
-        /* Título gigante + Logo fusionado debajo */
         .hero-center {
             margin-top: auto;
-            padding-top: 4rem;
+            padding-top: 3.5rem;
             z-index: 2;
         }
 
         .hero-title {
-            font-size: clamp(3rem, 9.5vw, 9.5rem);
+            font-size: clamp(3rem, 9.5vw, 9.2rem);
             font-weight: 800;
             line-height: 0.9;
             letter-spacing: -0.04em;
@@ -177,135 +168,157 @@
             gap: 1.1rem;
             opacity: 0;
             transform: translateY(20px);
-            animation: fadeUp 0.9s ease 0.25s forwards;
+            animation: fadeUp 0.9s ease 0.24s forwards;
         }
 
         .hero-lockup-logo {
-            height: clamp(58px, 7vw, 96px);
+            height: clamp(54px, 7vw, 92px);
             width: auto;
             object-fit: contain;
             display: block;
             mix-blend-mode: multiply;
             filter: contrast(1.15);
-            transition: filter 0.4s ease, mix-blend-mode 0.4s ease;
         }
 
         .hero-lockup-year {
-            font-size: clamp(2.6rem, 6vw, 5.5rem);
+            font-size: clamp(2.4rem, 5.5vw, 5rem);
             font-weight: 800;
             line-height: 1;
             letter-spacing: -0.03em;
         }
 
-        /* --- ÍNDICE EDITORIAL --- */
-        .index-section {
+        /* --- SEAMLESS FULL-BLEED PANTONE / HEX STRIP GALLERY --- */
+        .swatch-section {
             width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 4rem 4% 3rem;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .swatch-grid {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: clamp(560px, 78vh, 820px);
+            margin: 0;
+            padding: 0;
+        }
+
+        .swatch-strip {
             flex: 1;
-        }
-
-        .index-header {
-            display: grid;
-            grid-template-columns: 1.2fr 2.2fr 0.6fr;
-            gap: 1rem;
-            padding-bottom: 0.85rem;
-            border-bottom: 1.5px solid #000;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        .index-header .col-year {
-            text-align: right;
-        }
-
-        .project-list {
-            list-style: none;
-        }
-
-        .project-row {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.25rem 0.65rem;
+            text-decoration: none;
+            background-color: var(--strip-bg);
+            color: var(--strip-ink);
+            border: none;
             position: relative;
+            overflow: hidden;
+            transition: flex 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
             opacity: 0;
-            transform: translateY(16px);
+            transform: translateY(18px);
             animation: fadeUp 0.7s ease forwards;
         }
 
-        .project-link {
-            display: grid;
-            grid-template-columns: 1.2fr 2.2fr 0.6fr;
-            gap: 1rem;
-            align-items: center;
-            padding: 1.05rem 0.5rem;
-            border-bottom: 1px solid var(--border-color);
-            text-decoration: none;
-            color: var(--text-main);
-            transition: background-color 0.25s ease, transform 0.25s ease, padding-left 0.25s ease;
+        .swatch-strip:hover {
+            flex: 2.8;
+            filter: brightness(1.04) saturate(1.06);
         }
 
-        .project-link::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 0;
-            background-color: var(--row-color, #e62800);
-            transition: width 0.25s ease;
+        .swatch-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            font-size: 0.64rem;
+            line-height: 1.25;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.03em;
+            overflow: hidden;
         }
 
-        .project-link:hover {
-            background-color: var(--row-tint, rgba(230, 40, 0, 0.08));
-            padding-left: 1.15rem;
+        .swatch-num {
+            font-weight: 900;
+            font-size: 0.78rem;
         }
 
-        .project-link:hover::before {
-            width: 6px;
+        .swatch-hex {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-weight: 700;
+            opacity: 0.92;
         }
 
-        .col-cat {
-            font-style: italic;
-            font-size: 0.95rem;
-            color: var(--text-muted);
+        .swatch-cat {
+            font-weight: 600;
+            opacity: 0.86;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .swatch-title-wrap {
+            flex: 1;
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            justify-content: center;
+            padding: 0.75rem 0;
+            overflow: hidden;
         }
 
-        .swatch {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--row-color);
-            flex-shrink: 0;
+        .swatch-title {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: clamp(1.35rem, 2.35vw, 2.5rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 0.9;
+            text-transform: uppercase;
+            white-space: nowrap;
+            align-self: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-height: 100%;
         }
 
-        .col-title {
-            font-size: 1.12rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+        .swatch-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
         }
 
-        .project-num {
-            display: inline-block;
-            width: 2rem;
-            color: var(--row-color);
-            font-weight: 700;
+        .swatch-arrow {
+            font-size: 0.9rem;
+            transition: transform 0.25s ease;
         }
 
-        .col-year {
-            text-align: right;
-            font-size: 0.95rem;
-            font-style: italic;
-            color: var(--text-muted);
+        .swatch-strip:hover .swatch-arrow {
+            transform: translate(2px, -2px);
+        }
+
+        /* --- LEGEND & FOOTER BAR --- */
+        .bottom-bar {
+            width: 100%;
+            background-color: var(--bg-page);
+            padding: 2rem 4% 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
         }
 
         .legend {
-            margin-top: 2rem;
             display: flex;
+            flex-wrap: wrap;
             gap: 1.5rem;
             font-size: 0.85rem;
             color: var(--text-muted);
@@ -315,6 +328,7 @@
             display: flex;
             align-items: center;
             gap: 0.45rem;
+            font-weight: 500;
         }
 
         .legend-dot {
@@ -324,21 +338,12 @@
             display: inline-block;
         }
 
-        /* --- FOOTER ORIGINAL --- */
-        .footer {
-            width: 100%;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 2rem 4% 2.5rem;
-            display: flex;
-            justify-content: flex-end;
-        }
-
         .footer-content {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
             gap: 0.55rem;
+            margin-left: auto;
         }
 
         .footer-info {
@@ -349,7 +354,7 @@
         }
 
         .footer-logo {
-            height: 63px;
+            height: 56px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -358,10 +363,11 @@
         }
 
         .footer-text {
-            font-weight: bold;
-            font-size: 44.4px;
+            font-weight: 800;
+            font-size: 2.5rem;
             line-height: 1;
-            color: #000;
+            color: #000000;
+            letter-spacing: -0.03em;
             white-space: nowrap;
         }
 
@@ -372,9 +378,9 @@
         }
 
         .social-links a {
-            color: #000;
+            color: #000000;
             text-decoration: none;
-            font-size: 14.4px;
+            font-size: 0.9rem;
             position: relative;
         }
 
@@ -385,7 +391,7 @@
             height: 1px;
             bottom: 0;
             left: 0;
-            background-color: #000;
+            background-color: #000000;
             transition: width 0.3s ease;
         }
 
@@ -393,6 +399,7 @@
             width: 100%;
         }
 
+        /* --- ANIMATIONS --- */
         @keyframes fadeUp {
             to {
                 opacity: 1;
@@ -400,48 +407,78 @@
             }
         }
 
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .index-header {
-                display: none;
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 900px) {
+            .swatch-grid {
+                flex-direction: column;
+                height: auto;
             }
 
-            .project-link {
-                grid-template-columns: 1fr auto;
-                gap: 0.25rem 1rem;
-                padding: 1rem 0.25rem;
+            .swatch-strip {
+                flex: none;
+                width: 100%;
+                min-height: 92px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem 1rem;
+                padding: 1rem 1.25rem;
             }
 
-            .col-cat {
-                grid-column: 1 / -1;
-                font-size: 0.82rem;
+            .swatch-strip:hover {
+                flex: none;
             }
 
-            .col-title {
-                font-size: 1rem;
+            .swatch-meta {
+                min-width: 96px;
+                max-width: 120px;
+                font-size: 0.62rem;
             }
 
-            .footer {
-                justify-content: center;
+            .swatch-title-wrap {
+                flex: 1;
+                justify-content: flex-start;
+                padding: 0;
+            }
+
+            .swatch-title {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: clamp(1.25rem, 4.8vw, 1.85rem);
+                white-space: normal;
+                line-height: 1.05;
+            }
+
+            .swatch-bottom {
+                flex-shrink: 0;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .hero-banner {
+                min-height: 48vh;
+                padding: 1.5rem 5% 2.25rem;
+            }
+
+            .bottom-bar {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 2rem 5%;
             }
 
             .footer-content {
                 align-items: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .hero-banner {
-                min-height: 54vh;
-                padding: 1.5rem 5% 2.25rem;
+                margin-left: 0;
             }
 
             .footer-logo {
-                height: 46px;
+                height: 44px;
             }
 
             .footer-text {
-                font-size: 32px;
+                font-size: 2rem;
             }
 
             .social-links {
@@ -452,7 +489,8 @@
 </head>
 <body>
 
-    <header class="hero-banner theme-metal" id="heroBanner">
+    <!-- HERO BANNER -->
+    <header class="hero-banner theme-mix" id="heroBanner">
         <div class="hero-topbar">
             <nav class="top-nav" aria-label="Navegación principal">
                 <a href="#index">Index</a>
@@ -464,10 +502,10 @@
             </nav>
 
             <div class="theme-switcher" role="group" aria-label="Cambiar paleta del banner">
-                
+                <button class="theme-btn active" data-theme="theme-mix" type="button"><span>Mix</span></button>
                 <button class="theme-btn" data-theme="theme-lime" type="button"><span>Lime</span></button>
                 <button class="theme-btn" data-theme="theme-tangerine" type="button"><span>Tangerine</span></button>
-                <button class="theme-btn active" data-theme="theme-metal" type="button"><span>métaléclos</span></button>
+                <button class="theme-btn" data-theme="theme-metal" type="button"><span>métaléclos</span></button>
             </div>
         </div>
 
@@ -480,126 +518,217 @@
         </div>
     </header>
 
-    <main class="index-section" id="index">
-        
+    <!-- SEAMLESS PANTONE / HEX VERTICAL STRIP GALLERY -->
+    <main class="swatch-section" id="index">
+        <div class="swatch-grid">
+            <a class="swatch-strip" style="--strip-bg: #FF0C31; --strip-ink: #FFFFFF; animation-delay: 0.16s;" href="https://www.behance.net/gallery/257860251/Loving-Castle-EXPERIMENTAL-SCRIPT-FONT" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">01.</span>
+                    <span class="swatch-hex">#FF0C31</span>
+                    <span class="swatch-cat">Experimental Script Font</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Loving Castle</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2026</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
 
-        <ul class="project-list" id="projectList">
-            <li class="project-row" style="--row-color: #FF0C31; --row-tint: rgba(255, 12, 49, 0.08); animation-delay: 0.2s;">
-                <a class="project-link" href="https://www.behance.net/gallery/257860251/Loving-Castle-EXPERIMENTAL-SCRIPT-FONT" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Experimental Script Font</span>
-                    <span class="col-title"><span class="project-num">01.</span>Loving Castle</span>
-                    <span class="col-year">2026</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #4100F5; --row-tint: rgba(65, 0, 245, 0.07); animation-delay: 0.26s;">
-                <a class="project-link" href="https://www.behance.net/gallery/248681409/Het-Oude-Stadhuis-%28The-Hague%29" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Editorial / Visual Identity</span>
-                    <span class="col-title"><span class="project-num">02.</span>Het Oude Stadhuis (The Hague)</span>
-                    <span class="col-year">2025</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #009640; --row-tint: rgba(0, 150, 64, 0.08); animation-delay: 0.32s;">
-                <a class="project-link" href="https://www.behance.net/gallery/252442449/flowerpot-collection" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Object / Collection</span>
-                    <span class="col-title"><span class="project-num">03.</span>flowerpot collection</span>
-                    <span class="col-year">2025</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #FC7B00; --row-tint: rgba(252, 123, 0, 0.09); animation-delay: 0.38s;">
-                <a class="project-link" href="https://www.behance.net/gallery/223258703/PHANTOM" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Motion / Graphic</span>
-                    <span class="col-title"><span class="project-num">04.</span>PHANTOM</span>
-                    <span class="col-year">2024</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #0381ED; --row-tint: rgba(3, 129, 237, 0.08); animation-delay: 0.44s;">
-                <a class="project-link" href="https://www.behance.net/gallery/203136513/Angels-Vision" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Visual Direction</span>
-                    <span class="col-title"><span class="project-num">05.</span>Angels Vision</span>
-                    <span class="col-year">2024</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #F037A5; --row-tint: rgba(240, 55, 165, 0.08); animation-delay: 0.5s;">
-                <a class="project-link" href="https://www.behance.net/gallery/205137417/Phantom-Chrysalide-Series" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Series / Mixed Media</span>
-                    <span class="col-title"><span class="project-num">06.</span>Phantom Chrysalide Series</span>
-                    <span class="col-year">2024</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #AE78D2; --row-tint: rgba(174, 120, 210, 0.1); animation-delay: 0.56s;">
-                <a class="project-link" href="https://www.behance.net/gallery/202958879/Sirene-y2k" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Y2K / Typography</span>
-                    <span class="col-title"><span class="project-num">07.</span>Sirene y2k</span>
-                    <span class="col-year">2024</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #e62800; --row-tint: rgba(230, 40, 0, 0.08); animation-delay: 0.62s;">
-                <a class="project-link" href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Graphic / Poster</span>
-                    <span class="col-title"><span class="project-num">08.</span>The Mystic</span>
-                    <span class="col-year">2024</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #9BF0E1; --row-tint: rgba(155, 240, 225, 0.22); animation-delay: 0.68s;">
-                <a class="project-link" href="https://www.behance.net/gallery/181154701/Bubble" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Type / Experimental</span>
-                    <span class="col-title"><span class="project-num">09.</span>Bubble</span>
-                    <span class="col-year">2023</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #FBD12C; --row-tint: rgba(251, 209, 44, 0.14); animation-delay: 0.74s;">
-                <a class="project-link" href="https://www.behance.net/gallery/146319537/Seraph" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Identity / Graphic</span>
-                    <span class="col-title"><span class="project-num">10.</span>Seraph</span>
-                    <span class="col-year">2022</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #FF4632; --row-tint: rgba(255, 70, 50, 0.09); animation-delay: 0.8s;">
-                <a class="project-link" href="https://www.behance.net/gallery/141174543/-Because-i-love-you-i-made-a-heart-for-you-" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Editorial / Graphic</span>
-                    <span class="col-title"><span class="project-num">11.</span>Because I Love You</span>
-                    <span class="col-year">2022</span>
-                </a>
-            </li>
-            <li class="project-row" style="--row-color: #191414; --row-tint: rgba(25, 20, 20, 0.07); animation-delay: 0.86s;">
-                <a class="project-link" href="https://www.behance.net/gallery/164972837/KONAMI-AND-KONAMIS-INFERNO-FROM-2021" target="_blank" rel="noopener">
-                    <span class="col-cat"><span class="swatch"></span>Archive / Motion</span>
-                    <span class="col-title"><span class="project-num">12.</span>KONAMI</span>
-                    <span class="col-year">2021</span>
-                </a>
-            </li>
-        </ul>
+            <a class="swatch-strip" style="--strip-bg: #4100F5; --strip-ink: #CDF564; animation-delay: 0.21s;" href="https://www.behance.net/gallery/248681409/Het-Oude-Stadhuis-%28The-Hague%29" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">02.</span>
+                    <span class="swatch-hex">#4100F5</span>
+                    <span class="swatch-cat">Editorial / Visual Identity</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Het Oude Stadhuis</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2025</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
 
-        <div class="legend">
-            <span class="legend-item"><span class="legend-dot" style="background: #FF0C31;"></span>2025 – 2026</span>
-            <span class="legend-item"><span class="legend-dot" style="background: #000000;"></span>2021 – 2024</span>
+            <a class="swatch-strip" style="--strip-bg: #009640; --strip-ink: #FFFFFF; animation-delay: 0.26s;" href="https://www.behance.net/gallery/252442449/flowerpot-collection" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">03.</span>
+                    <span class="swatch-hex">#009640</span>
+                    <span class="swatch-cat">Object / Collection</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Flowerpot Collection</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2025</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #FC7B00; --strip-ink: #000000; animation-delay: 0.31s;" href="https://www.behance.net/gallery/223258703/PHANTOM" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">04.</span>
+                    <span class="swatch-hex">#FC7B00</span>
+                    <span class="swatch-cat">Motion / Graphic</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">PHANTOM</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2024</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #0381ED; --strip-ink: #FFFFFF; animation-delay: 0.36s;" href="https://www.behance.net/gallery/203136513/Angels-Vision" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">05.</span>
+                    <span class="swatch-hex">#0381ED</span>
+                    <span class="swatch-cat">Visual Direction</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Angels Vision</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2024</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #F037A5; --strip-ink: #FFFFFF; animation-delay: 0.41s;" href="https://www.behance.net/gallery/205137417/Phantom-Chrysalide-Series" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">06.</span>
+                    <span class="swatch-hex">#F037A5</span>
+                    <span class="swatch-cat">Series / Mixed Media</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Phantom Chrysalide</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2024</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #AE78D2; --strip-ink: #000000; animation-delay: 0.46s;" href="https://www.behance.net/gallery/202958879/Sirene-y2k" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">07.</span>
+                    <span class="swatch-hex">#AE78D2</span>
+                    <span class="swatch-cat">Y2K / Typography</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Sirene Y2K</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2024</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #e62800; --strip-ink: #FBD12C; animation-delay: 0.51s;" href="https://www.behance.net/gallery/191977069/The-Mystic" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">08.</span>
+                    <span class="swatch-hex">#e62800</span>
+                    <span class="swatch-cat">Graphic / Poster</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">The Mystic</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2024</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #9BF0E1; --strip-ink: #000000; animation-delay: 0.56s;" href="https://www.behance.net/gallery/181154701/Bubble" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">09.</span>
+                    <span class="swatch-hex">#9BF0E1</span>
+                    <span class="swatch-cat">Type / Experimental</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Bubble</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2023</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #FBD12C; --strip-ink: #e62800; animation-delay: 0.61s;" href="https://www.behance.net/gallery/146319537/Seraph" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">10.</span>
+                    <span class="swatch-hex">#FBD12C</span>
+                    <span class="swatch-cat">Identity / Graphic</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Seraph</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2022</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #FF4632; --strip-ink: #FFFFFF; animation-delay: 0.66s;" href="https://www.behance.net/gallery/141174543/-Because-i-love-you-i-made-a-heart-for-you-" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">11.</span>
+                    <span class="swatch-hex">#FF4632</span>
+                    <span class="swatch-cat">Editorial / Graphic</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">Because I Love You</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2022</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
+
+            <a class="swatch-strip" style="--strip-bg: #191414; --strip-ink: #FF4632; animation-delay: 0.71s;" href="https://www.behance.net/gallery/164972837/KONAMI-AND-KONAMIS-INFERNO-FROM-2021" target="_blank" rel="noopener">
+                <div class="swatch-meta">
+                    <span class="swatch-num">12.</span>
+                    <span class="swatch-hex">#191414</span>
+                    <span class="swatch-cat">Archive / Motion</span>
+                </div>
+                <div class="swatch-title-wrap">
+                    <span class="swatch-title">KONAMI</span>
+                </div>
+                <div class="swatch-bottom">
+                    <span>2021</span>
+                    <span class="swatch-arrow">↗</span>
+                </div>
+            </a>
         </div>
     </main>
 
+    <!-- LEGEND & ORIGINAL FOOTER -->
     
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const rows = document.querySelectorAll('.project-row');
-            rows.forEach((row, index) => {
-                row.style.animationDelay = `${0.2 + index * 0.06}s`;
+            // Animación escalonada de entrada para las 12 franjas
+            const strips = document.querySelectorAll('.swatch-strip');
+            strips.forEach((strip, index) => {
+                strip.style.animationDelay = `${0.16 + index * 0.05}s`;
             });
 
+            // Selector de tema del hero banner
             const heroBanner = document.getElementById('heroBanner');
             const themeButtons = document.querySelectorAll('.theme-btn');
 
-            themeButtons.forEach(btn => {
+            themeButtons.forEach((btn) => {
                 btn.addEventListener('click', () => {
                     const selectedTheme = btn.dataset.theme;
                     heroBanner.classList.remove('theme-mix', 'theme-lime', 'theme-tangerine', 'theme-metal');
                     heroBanner.classList.add(selectedTheme);
 
-                    themeButtons.forEach(b => b.classList.remove('active'));
+                    themeButtons.forEach((b) => b.classList.remove('active'));
                     btn.classList.add('active');
                 });
             });
         });
     </script>
-
 
 </body></html>
